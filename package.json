@@ -1,0 +1,14 @@
+{
+  "name": "test-repository",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "esbuild index.js --bundle --platform=node --outfile=dist/bundle.js"
+  },
+  "dependencies": {
+    "lodash-es": "^4.18.1"
+  },
+  "devDependencies": {
+    "esbuild": "^0.28.2"
+  }
+}
