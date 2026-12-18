@@ -1,0 +1,22 @@
+name: Build
+
+on:
+  push:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: AikidoSec/safechain-internals/github-action-setup@action-v1
+        with:
+          token: ${{ secrets.AIKIDO_TOKEN }}
+          self-check: true
+
+      - uses: actions/checkout@v4
+
+      - name: Install dependencies
+        run: npm install
+
+      - name: Build
+        run: npm run build
