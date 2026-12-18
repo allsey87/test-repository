@@ -20,3 +20,20 @@ jobs:
 
       - name: Build
         run: npm run build
+
+  build-in-container:
+    runs-on: ubuntu-latest
+    container: node:22
+    steps:
+      - uses: AikidoSec/safechain-internals/github-action-setup@action-v1
+        with:
+          token: ${{ secrets.AIKIDO_TOKEN }}
+          self-check: true
+
+      - uses: actions/checkout@v4
+
+      - name: Install dependencies
+        run: npm install
+
+      - name: Build
+        run: npm run build
